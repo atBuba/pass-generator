@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Менеджер паролей</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Менеджер паролей</h1>
+      <p>Хранение паролей локально в браузере</p>
+    </header>
+
+    <main class="content">
+      <section class="generator-section">
+        <h2>Генератор паролей</h2>
+        <div class="generator-controls">
+          <div class="control-group">
+            <label for="length">Длина пароля: <span id="lengthValue">12</span></label>
+            <input type="range" id="length" min="4" max="64" value="12" />
+          </div>
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="includeLower" checked /> Строчные буквы</label>
+            <label><input type="checkbox" id="includeUpper" checked /> Прописные буквы</label>
+            <label><input type="checkbox" id="includeNumbers" checked /> Цифры</label>
+            <label><input type="checkbox" id="includeSymbols" checked /> Символы</label>
+          </div>
+          <button id="generateBtn" class="btn primary">Сгенерировать пароль</button>
+          <div class="generated-password">
+            <input type="text" id="passwordOutput" readonly />
+            <button id="copyBtn" class="btn">Копировать</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="add-section">
+        <h2>Добавить пароль</h2>
+        <form id="passwordForm" class="password-form">
+          <div class="form-row">
+            <input type="text" id="login" placeholder="Логин" required />
+            <input type="text" id="password" placeholder="Пароль" required />
+            <input type="url" id="url" placeholder="URL (необязательно)" />
+          </div>
+          <button type="submit" class="btn primary">Сохранить</button>
+        </form>
+      </section>
+
+      <section class="list-section">
+        <h2>Сохраненные пароли</h2>
+        <div class="search-box">
+          <input type="text" id="search" placeholder="Поиск по логину или URL..." />
+        </div>
+        <div id="passwordList" class="password-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
